@@ -63,7 +63,7 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-uber-green selection:text-white pb-24 md:pb-0">
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-uber-green selection:text-white pb-24">
 
     <!-- TOP STICKY HEADER -->
     <header class="sticky top-0 z-40 bg-white border-b border-uber-border shadow-sm">
@@ -204,7 +204,7 @@
                         </div>
                     </div>
                     <div class="p-5 pt-0">
-                        <button onclick="addCustomToCart('Fried Chips', 'price-fried-chips', 'images/fried-chips.jpeg', false)" class="w-full py-3 rounded-xl bg-uber-green hover:bg-uber-darkGreen text-white font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-md">
+                        <button onclick="addCustomToCart('Fried Chips', 'price-fried-chips', 'images/fried-chips.jpeg', false, this)" class="w-full py-3 rounded-xl bg-uber-green hover:bg-uber-darkGreen text-white font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-md">
                             <i class="fa-solid fa-plus"></i> Add Fried Chips
                         </button>
                     </div>
@@ -223,7 +223,7 @@
                         </div>
                     </div>
                     <div class="p-5 pt-0">
-                        <button onclick="addSimpleItemToCart('food_spiral', 'Spiral Chips', 15, 'images/spiral-chips.jpeg', false)" class="w-full py-3 rounded-xl bg-uber-grayBg hover:bg-black hover:text-white border border-uber-border text-black font-extrabold text-xs transition-all flex items-center justify-center gap-2">
+                        <button id="btn-food_spiral" onclick="addSimpleItemToCart('food_spiral', 'Spiral Chips', 15, 'images/spiral-chips.jpeg', false, this)" class="w-full py-3 rounded-xl bg-uber-grayBg hover:bg-black hover:text-white border border-uber-border text-black font-extrabold text-xs transition-all flex items-center justify-center gap-2">
                             <i class="fa-solid fa-plus text-uber-green"></i> Add to Cart
                         </button>
                     </div>
@@ -251,7 +251,7 @@
                         </div>
                     </div>
                     <div class="p-5 pt-0">
-                        <button onclick="addCustomToCart('Meaty Bones', 'price-meaty-bones', 'images/meaty bones.jpeg', false)" class="w-full py-3 rounded-xl bg-uber-green hover:bg-uber-darkGreen text-white font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-md">
+                        <button onclick="addCustomToCart('Meaty Bones', 'price-meaty-bones', 'images/meaty bones.jpeg', false, this)" class="w-full py-3 rounded-xl bg-uber-green hover:bg-uber-darkGreen text-white font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-md">
                             <i class="fa-solid fa-plus"></i> Add Meaty Bones
                         </button>
                     </div>
@@ -279,7 +279,7 @@
                         </div>
                     </div>
                     <div class="p-5 pt-0">
-                        <button onclick="addCustomToCart('Dombolo', 'price-dombolo', 'images/dombolo.jpeg', false)" class="w-full py-3 rounded-xl bg-uber-green hover:bg-uber-darkGreen text-white font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-md">
+                        <button onclick="addCustomToCart('Dombolo', 'price-dombolo', 'images/dombolo.jpeg', false, this)" class="w-full py-3 rounded-xl bg-uber-green hover:bg-uber-darkGreen text-white font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-md">
                             <i class="fa-solid fa-plus"></i> Add Dombolo
                         </button>
                     </div>
@@ -312,7 +312,7 @@
                         </div>
                     </div>
                     <div class="p-5 pt-0">
-                        <button onclick="addPortionItemToCart('Mince and Mushrooms', 'price-mince-mushrooms', 'images/mince-mushrooms.jpeg', false)" class="w-full py-3 rounded-xl bg-uber-green hover:bg-uber-darkGreen text-white font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-md">
+                        <button onclick="addPortionItemToCart('Mince and Mushrooms', 'price-mince-mushrooms', 'images/mince-mushrooms.jpeg', false, this)" class="w-full py-3 rounded-xl bg-uber-green hover:bg-uber-darkGreen text-white font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-md">
                             <i class="fa-solid fa-plus"></i> Add to Cart
                         </button>
                     </div>
@@ -331,7 +331,7 @@
                         </div>
                     </div>
                     <div class="p-5 pt-0">
-                        <button onclick="addSimpleItemToCart('food_hotdog', 'Hotdog', 30, 'images/Hot dogs.jpg', false)" class="w-full py-3 rounded-xl bg-uber-grayBg hover:bg-black hover:text-white border border-uber-border text-black font-extrabold text-xs transition-all flex items-center justify-center gap-2">
+                        <button id="btn-food_hotdog" onclick="addSimpleItemToCart('food_hotdog', 'Hotdog', 30, 'images/Hot dogs.jpg', false, this)" class="w-full py-3 rounded-xl bg-uber-grayBg hover:bg-black hover:text-white border border-uber-border text-black font-extrabold text-xs transition-all flex items-center justify-center gap-2">
                             <i class="fa-solid fa-plus text-uber-green"></i> Add to Cart
                         </button>
                     </div>
@@ -364,7 +364,7 @@
                         </div>
                     </div>
                     <div class="p-5 pt-0">
-                        <button onclick="addPortionItemToCart('Liver and Mushrooms', 'price-liver-mushrooms', 'images/liver-mushrooms.jpeg', false)" class="w-full py-3 rounded-xl bg-uber-green hover:bg-uber-darkGreen text-white font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-md">
+                        <button onclick="addPortionItemToCart('Liver and Mushrooms', 'price-liver-mushrooms', 'images/liver-mushrooms.jpeg', false, this)" class="w-full py-3 rounded-xl bg-uber-green hover:bg-uber-darkGreen text-white font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-md">
                             <i class="fa-solid fa-plus"></i> Add to Cart
                         </button>
                     </div>
@@ -387,7 +387,7 @@
                         </div>
                     </div>
                     <div class="p-5 pt-0">
-                        <button onclick="addSimpleItemToCart('food_pork_stew', 'Pork Stew', 30, 'images/pork-stew.jpeg', false)" class="w-full py-3 rounded-xl bg-uber-grayBg hover:bg-black hover:text-white border border-uber-border text-black font-extrabold text-xs transition-all flex items-center justify-center gap-2">
+                        <button id="btn-food_pork_stew" onclick="addSimpleItemToCart('food_pork_stew', 'Pork Stew', 30, 'images/pork-stew.jpeg', false, this)" class="w-full py-3 rounded-xl bg-uber-grayBg hover:bg-black hover:text-white border border-uber-border text-black font-extrabold text-xs transition-all flex items-center justify-center gap-2">
                             <i class="fa-solid fa-plus text-uber-green"></i> Add to Cart
                         </button>
                     </div>
@@ -410,7 +410,7 @@
                         </div>
                     </div>
                     <div class="p-5 pt-0">
-                        <button onclick="addSimpleItemToCart('food_pork_kebab', 'Pork Kebab', 15, 'images/pork-kebab.jpeg', false)" class="w-full py-3 rounded-xl bg-uber-grayBg hover:bg-black hover:text-white border border-uber-border text-black font-extrabold text-xs transition-all flex items-center justify-center gap-2">
+                        <button id="btn-food_pork_kebab" onclick="addSimpleItemToCart('food_pork_kebab', 'Pork Kebab', 15, 'images/pork-kebab.jpeg', false, this)" class="w-full py-3 rounded-xl bg-uber-grayBg hover:bg-black hover:text-white border border-uber-border text-black font-extrabold text-xs transition-all flex items-center justify-center gap-2">
                             <i class="fa-solid fa-plus text-uber-green"></i> Add to Cart
                         </button>
                     </div>
@@ -483,14 +483,14 @@
         </div>
     </footer>
 
-    <!-- MOBILE FLOATING CHECKOUT BAR -->
-    <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-uber-border p-3 shadow-xl">
-        <button onclick="toggleCartModal(true)" class="w-full py-3.5 rounded-xl bg-black text-white font-extrabold text-xs flex items-center justify-between px-5 shadow-lg">
-            <div class="flex items-center gap-2">
-                <span id="mob-cart-badge" class="bg-uber-green text-black text-[11px] font-black rounded-full h-5 px-2 flex items-center justify-center">0</span>
-                <span>View Order & Review</span>
+    <!-- FLOATING CART BAR (ALL SCREENS) -->
+    <div id="floating-cart-bar" class="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:bottom-6 z-40 transition-all duration-300 translate-y-24 opacity-0 pointer-events-none">
+        <button onclick="toggleCartModal(true)" class="w-full md:w-auto md:min-w-[320px] py-3.5 px-5 rounded-2xl bg-black hover:bg-neutral-900 text-white font-extrabold text-xs flex items-center justify-between gap-6 shadow-2xl border border-white/10 transition-all">
+            <div class="flex items-center gap-2.5">
+                <span id="float-cart-badge" class="bg-uber-green text-black text-xs font-black rounded-full h-6 min-w-[24px] px-2 flex items-center justify-center">0</span>
+                <span class="text-sm font-extrabold">View Cart & Checkout</span>
             </div>
-            <span id="mob-cart-total" class="text-uber-green font-black text-sm">R0.00</span>
+            <span id="float-cart-total" class="text-uber-green font-black text-base">R0.00</span>
         </button>
     </div>
 
@@ -540,7 +540,7 @@
                     <div id="delivery-fields-container" class="hidden space-y-3 pt-2 bg-uber-grayBg p-4 rounded-2xl border border-uber-border">
                         <div id="alcohol-delivery-notice" class="hidden p-2.5 rounded-xl bg-uber-lightGreen border border-uber-green/30 text-uber-darkGreen text-[11px] font-bold flex items-center gap-2">
                             <i class="fa-solid fa-wine-bottle"></i>
-                            <span>Alcohol in order: Flat R20 delivery fee applies.</span>
+                            <span>Alcohol in order: +R20.00 added to your area delivery fee.</span>
                         </div>
                         <div id="area-select-wrapper">
                             <label class="block text-xs font-bold text-black mb-1">Select Komga Delivery Area *</label>
@@ -715,7 +715,7 @@
         };
 
         let cart = [];
-        let currentFulfillment = null; // Customer must choose Collection or Delivery
+        let currentFulfillment = null;
 
         window.onload = function() {
             renderDrinkCategories();
@@ -781,7 +781,7 @@
                         </div>
                     </div>
                     <div class="p-4 pt-0">
-                        <button onclick="addSimpleItemToCart('${item.id}', '${escapeQuotes(item.name)}', ${item.price}, '${item.image}', ${item.isAlcohol})" class="w-full py-2.5 rounded-xl bg-uber-grayBg hover:bg-black hover:text-white border border-uber-border text-black font-extrabold text-xs transition-all flex items-center justify-center gap-2">
+                        <button id="btn-${item.id}" onclick="addSimpleItemToCart('${item.id}', '${escapeQuotes(item.name)}', ${item.price}, '${item.image}', ${item.isAlcohol}, this)" class="w-full py-2.5 rounded-xl bg-uber-grayBg hover:bg-black hover:text-white border border-uber-border text-black font-extrabold text-xs transition-all flex items-center justify-center gap-2">
                             <i class="fa-solid fa-plus text-uber-green"></i> Add to Cart
                         </button>
                     </div>
@@ -793,7 +793,48 @@
             return str.replace(/'/g, "\\'");
         }
 
-        function addSimpleItemToCart(id, name, price, image, isAlcohol = false) {
+        function triggerAddFeedback(btnEl, itemId = null) {
+            if (!btnEl) return;
+            if (!btnEl.dataset.origHtml) {
+                btnEl.dataset.origHtml = btnEl.innerHTML;
+            }
+            if (!btnEl.dataset.origClass) {
+                btnEl.dataset.origClass = btnEl.className;
+            }
+
+            btnEl.className = "w-full py-2.5 rounded-xl bg-uber-green text-black font-black text-xs transition-all flex items-center justify-center gap-2 shadow-md scale-[1.02]";
+            btnEl.innerHTML = `<i class="fa-solid fa-check"></i> +1 Added!`;
+
+            clearTimeout(btnEl._feedbackTimer);
+            btnEl._feedbackTimer = setTimeout(() => {
+                btnEl.className = btnEl.dataset.origClass;
+                if (itemId) {
+                    const found = cart.find(i => i.id === itemId);
+                    if (found && found.qty > 0) {
+                        btnEl.innerHTML = `<i class="fa-solid fa-plus text-uber-green"></i> Add to Cart (${found.qty} in cart)`;
+                        return;
+                    }
+                }
+                btnEl.innerHTML = btnEl.dataset.origHtml;
+            }, 900);
+        }
+
+        function syncSimpleItemButtons() {
+            const allButtons = document.querySelectorAll('[id^="btn-"]');
+            allButtons.forEach(btn => {
+                const id = btn.id.replace('btn-', '');
+                const found = cart.find(i => i.id === id);
+                if (btn.dataset.origHtml) {
+                    if (found && found.qty > 0) {
+                        btn.innerHTML = `<i class="fa-solid fa-plus text-uber-green"></i> Add to Cart (${found.qty} in cart)`;
+                    } else {
+                        btn.innerHTML = btn.dataset.origHtml;
+                    }
+                }
+            });
+        }
+
+        function addSimpleItemToCart(id, name, price, image, isAlcohol = false, btnEl = null) {
             const existingIndex = cart.findIndex(item => item.id === id);
             if (existingIndex > -1) {
                 cart[existingIndex].qty += 1;
@@ -801,10 +842,10 @@
                 cart.push({ id: id, name: name, price: price, qty: 1, image: image, isAlcohol: isAlcohol });
             }
             updateCartUI();
-            toggleCartModal(true);
+            triggerAddFeedback(btnEl, id);
         }
 
-        function addCustomToCart(name, inputId, image, isAlcohol = false) {
+        function addCustomToCart(name, inputId, image, isAlcohol = false, btnEl = null) {
             const priceInput = document.getElementById(inputId);
             const price = parseFloat(priceInput.value);
 
@@ -829,10 +870,10 @@
                 });
             }
             updateCartUI();
-            toggleCartModal(true);
+            triggerAddFeedback(btnEl);
         }
 
-        function addPortionItemToCart(name, selectId, image, isAlcohol = false) {
+        function addPortionItemToCart(name, selectId, image, isAlcohol = false, btnEl = null) {
             const selectEl = document.getElementById(selectId);
             const price = parseFloat(selectEl.value);
             const portionLabel = selectEl.options[selectEl.selectedIndex].text.split(' - ')[0];
@@ -853,7 +894,7 @@
                 });
             }
             updateCartUI();
-            toggleCartModal(true);
+            triggerAddFeedback(btnEl);
         }
 
         function changeQty(id, delta) {
@@ -865,6 +906,7 @@
                 }
             }
             updateCartUI();
+            syncSimpleItemButtons();
         }
 
         function cartHasAlcohol() {
@@ -874,8 +916,15 @@
         function updateCartUI() {
             const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
             document.getElementById('cart-badge-count').innerText = totalQty;
-            document.getElementById('mob-cart-badge').innerText = totalQty;
+            document.getElementById('float-cart-badge').innerText = totalQty;
             document.getElementById('cart-review-count').innerText = `${totalQty} item${totalQty === 1 ? '' : 's'}`;
+
+            const floatingBar = document.getElementById('floating-cart-bar');
+            if (totalQty > 0) {
+                floatingBar.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+            } else {
+                floatingBar.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+            }
 
             const container = document.getElementById('cart-items-list');
             if (cart.length === 0) {
@@ -910,17 +959,14 @@
             const itemsSubtotal = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
             const hasAlcohol = cartHasAlcohol();
             const alcoholNotice = document.getElementById('alcohol-delivery-notice');
-            const areaSelectWrapper = document.getElementById('area-select-wrapper');
             const deliveryEl = document.getElementById('summary-delivery');
 
             let deliveryFee = 0;
 
             if (hasAlcohol) {
                 alcoholNotice.classList.remove('hidden');
-                areaSelectWrapper.classList.add('hidden');
             } else {
                 alcoholNotice.classList.add('hidden');
-                areaSelectWrapper.classList.remove('hidden');
             }
 
             if (currentFulfillment === null) {
@@ -930,21 +976,24 @@
                 deliveryFee = 0;
                 deliveryEl.innerText = "R0.00 (Collection)";
             } else if (currentFulfillment === 'Delivery') {
+                const areaSelect = document.getElementById('delivery-area-select');
+                const selectedOpt = areaSelect.options[areaSelect.selectedIndex];
+                const areaName = selectedOpt.value;
+                const baseAreaFee = parseFloat(selectedOpt.getAttribute('data-fee') || 0);
+
                 if (hasAlcohol) {
-                    deliveryFee = 20;
-                    deliveryEl.innerText = "R20.00 (Alcohol Delivery)";
+                    deliveryFee = baseAreaFee + 20;
+                    deliveryEl.innerText = `R${deliveryFee.toFixed(2)} (${areaName} R${baseAreaFee} + R20 Alcohol)`;
                 } else {
-                    const areaSelect = document.getElementById('delivery-area-select');
-                    const selectedOpt = areaSelect.options[areaSelect.selectedIndex];
-                    deliveryFee = parseFloat(selectedOpt.getAttribute('data-fee') || 0);
-                    deliveryEl.innerText = `R${deliveryFee.toFixed(2)}`;
+                    deliveryFee = baseAreaFee;
+                    deliveryEl.innerText = `R${deliveryFee.toFixed(2)} (${areaName})`;
                 }
             }
 
             const grandTotal = itemsSubtotal + deliveryFee;
             document.getElementById('summary-subtotal').innerText = `R${itemsSubtotal.toFixed(2)}`;
             document.getElementById('summary-total').innerText = `R${grandTotal.toFixed(2)}`;
-            document.getElementById('mob-cart-total').innerText = `R${grandTotal.toFixed(2)}`;
+            document.getElementById('float-cart-total').innerText = `R${grandTotal.toFixed(2)}`;
         }
 
         function toggleCapitecNotice(show) {
@@ -1002,7 +1051,7 @@
             }
 
             const hasAlcohol = cartHasAlcohol();
-            let deliveryArea = '', address = '', deliveryFee = 0;
+            let deliveryArea = '', address = '', baseAreaFee = 0, deliveryFee = 0;
 
             if (currentFulfillment === 'Delivery') {
                 address = document.getElementById('cust-address').value.trim();
@@ -1011,13 +1060,10 @@
                     return;
                 }
 
-                if (hasAlcohol) {
-                    deliveryFee = 20;
-                } else {
-                    const areaSelect = document.getElementById('delivery-area-select');
-                    deliveryArea = areaSelect.options[areaSelect.selectedIndex].value;
-                    deliveryFee = parseFloat(areaSelect.options[areaSelect.selectedIndex].getAttribute('data-fee') || 0);
-                }
+                const areaSelect = document.getElementById('delivery-area-select');
+                deliveryArea = areaSelect.options[areaSelect.selectedIndex].value;
+                baseAreaFee = parseFloat(areaSelect.options[areaSelect.selectedIndex].getAttribute('data-fee') || 0);
+                deliveryFee = hasAlcohol ? baseAreaFee + 20 : baseAreaFee;
             }
 
             const selectedCondiments = Array.from(document.querySelectorAll('input[name="condiment"]:checked')).map(cb => cb.value);
@@ -1030,7 +1076,7 @@
             slip += `*Name:* ${name}\n*Contact:* ${phone}\n`;
             if (currentFulfillment === 'Delivery') {
                 if (hasAlcohol) {
-                    slip += `*Delivery Fee:* R20.00 (Alcohol Delivery)\n*Address:* ${address}\n`;
+                    slip += `*Area:* ${deliveryArea} (R${baseAreaFee.toFixed(2)} + R20.00 Alcohol Delivery = R${deliveryFee.toFixed(2)})\n*Address:* ${address}\n`;
                 } else {
                     slip += `*Area:* ${deliveryArea} (R${deliveryFee.toFixed(2)} Delivery)\n*Address:* ${address}\n`;
                 }
