@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en" class="light scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KASI Delica | Big Flavour • Komga</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        uber: {
+                            green: '#06C167',
+                            darkGreen: '#059E54',
+                            lightGreen: '#E6F9F0',
+                            black: '#000000',
+                            grayBg: '#F6F6F6',
+                            cardBg: '#FFFFFF',
+                            textDark: '#000000',
+                            textMuted: '#5E5E5E',
+                            border: '#EEEEEE',
+                            lightGray: '#F3F3F3'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #FFFFFF;
+            color: #000000;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F6F6F6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D1D5DB;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06C167;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-uber-green selection:text-white pb-24 md:pb-0">
+
+    <!-- TOP STICKY HEADER -->
+    <header class="sticky top-0 z-40 bg-white border-b border-uber-border shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-4">
+                
+                <div class="flex items-center gap-4 cursor-pointer" onclick="scrollToTop()">
+                    <div class="flex items-center gap-1.5 font-black text-xl sm:text-2xl tracking-tighter">
+                        <span class="text-black">KASI</span>
+                        <span class="text-uber-green">Delica</span>
+                    </div>
+                    <div class="h-6 w-px bg-uber-border hidden sm:block"></div>
+                    <div class="hidden sm:flex flex-col">
+                        <span class="text-xs font-bold text-black flex items-center gap-1">
+                            KASI Delica Komga <i class="fa-solid fa-circle-check text-uber-green text-[10px]"></i>
+                        </span>
+                        <span class="text-[11px] text-uber-textMuted">Open 8AM–8PM • Kasi Food & Drinks</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center bg-uber-grayBg p-1 rounded-full border border-uber-border">
+                    <button type="button" id="header-btn-delivery" onclick="setHeaderOrderType('Delivery')" class="px-4 py-1.5 rounded-full text-xs font-extrabold transition-all duration-200 bg-black text-white shadow-sm flex items-center gap-1.5">
+                        <i class="fa-solid fa-truck text-[11px]"></i> Delivery
+                    </button>
+                    <button type="button" id="header-btn-pickup" onclick="setHeaderOrderType('Collection')" class="px-4 py-1.5 rounded-full text-xs font-extrabold transition-all duration-200 text-uber-textMuted hover:text-black flex items-center gap-1.5">
+                        <i class="fa-solid fa-person-walking text-[11px]"></i> Collection (Free)
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <div class="relative hidden md:block w-48 lg:w-64">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-uber-textMuted text-xs"></i>
+                        <input type="text" id="menu-search-input" onkeyup="handleMenuSearch()" placeholder="Search KASI Delica..." class="w-full bg-uber-grayBg border border-transparent focus:border-black rounded-full pl-9 pr-4 py-2 text-xs font-medium text-black focus:outline-none transition-all">
+                    </div>
+
+                    <button onclick="toggleCartModal(true)" class="relative bg-black hover:bg-uber-darkGreen text-white px-4 py-2.5 rounded-full font-bold text-xs transition-all flex items-center gap-2.5 shadow-md">
+                        <i class="fa-solid fa-basket-shopping text-sm text-uber-green"></i>
+                        <span class="hidden sm:inline">Checkout</span>
+                        <span id="cart-badge-count" class="bg-uber-green text-black text-[11px] font-black rounded-full h-5 px-1.5 flex items-center justify-center">0</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- STORE HERO BANNER -->
+    <section class="bg-white border-b border-uber-border">
+        <div class="h-48 sm:h-64 lg:h-72 w-full bg-slate-900 relative overflow-hidden">
+            <img src="images/kasi delica.jpeg" alt="KASI Delica Featured Food" class="w-full h-full object-cover opacity-70">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
+            
+            <div class="absolute bottom-4 left-4 right-4 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white flex justify-between items-end">
+                <div>
+                    <span class="bg-uber-green text-black text-[10px] font-black uppercase px-2.5 py-1 rounded-md tracking-wider">Kasi Flavour. Properly Served.</span>
+                    <h1 class="text-2xl sm:text-4xl font-black tracking-tight mt-1">KASI Delica</h1>
+                    <p class="text-xs sm:text-sm text-gray-200 mt-0.5">Loaded Chips, Mince & Mushrooms, Pork Stew, Hotdogs, Milkshakes & Cold Beverages</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-wrap items-center justify-between gap-4 text-xs font-semibold">
+                <div class="flex flex-wrap items-center gap-4 text-uber-textDark">
+                    <div class="flex items-center gap-1.5 bg-uber-lightGreen px-2.5 py-1 rounded-full text-uber-darkGreen font-extrabold">
+                        <i class="fa-solid fa-star text-xs"></i> 4.9 <span class="text-uber-textMuted font-normal text-[11px]">(Komga Favourite)</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 text-uber-textMuted">
+                        <i class="fa-regular fa-clock"></i> Prep & Delivery: <strong class="text-black">15–60 min</strong>
+                    </div>
+                    <div class="flex items-center gap-1.5 text-uber-textMuted">
+                        <i class="fa-solid fa-location-dot text-uber-green"></i> 2854 Siviwe, Main road, Komga 4950
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <a href="https://maps.app.goo.gl/LsdHdhaqZn2a3uv19" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full border border-uber-border bg-uber-grayBg hover:bg-black hover:text-white transition-all text-[11px] font-bold text-black flex items-center gap-1.5">
+                        <i class="fa-solid fa-map-location-dot text-uber-green"></i> Google Maps Pin
+                    </a>
+                    <a href="https://www.facebook.com/share/1cpqJRkodB/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full border border-uber-border bg-uber-grayBg hover:bg-[#1877F2] hover:text-white transition-all text-[11px] font-bold text-black flex items-center gap-1.5">
+                        <i class="fa-brands fa-facebook text-[#1877F2] group-hover:text-white"></i> Facebook
+                    </a>
+                    <button onclick="toggleContactModal(true)" class="px-3.5 py-1.5 rounded-full border border-uber-border bg-uber-grayBg hover:bg-black hover:text-white transition-all text-[11px] font-bold text-black flex items-center gap-1.5">
+                        <i class="fa-solid fa-phone text-uber-green"></i> Contacts
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STICKY CATEGORY NAV -->
+    <div class="sticky top-20 z-30 bg-white/95 backdrop-blur-md border-b border-uber-border py-3 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center space-x-2 overflow-x-auto hide-scrollbar text-xs font-bold">
+                <a href="#cat-food" class="cat-pill bg-black text-white px-4 py-2 rounded-full whitespace-nowrap transition-all">🍔 Kasi Food & Grills</a>
+                <a href="#cat-beverages" class="cat-pill bg-uber-grayBg hover:bg-uber-lightGray text-black px-4 py-2 rounded-full whitespace-nowrap transition-all">🍻 Beverages & Refreshments</a>
+                <a href="#cat-shots" class="cat-pill bg-uber-grayBg hover:bg-uber-lightGray text-black px-4 py-2 rounded-full whitespace-nowrap transition-all">🥃 Shots & Spirits</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN MENU CONTENT -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow space-y-12">
+
+        <!-- CATEGORY 1: KASI FOOD & GRILLS -->
+        <section id="cat-food" class="scroll-mt-36">
+            <div class="flex items-center justify-between border-b border-uber-border pb-3 mb-6">
+                <div>
+                    <h2 class="text-2xl font-black text-black flex items-center gap-2">
+                        🍔 Kasi Food & Grills
+                    </h2>
+                    <p class="text-xs text-uber-textMuted mt-0.5">Pick your pleasure. Freshly prepared daily from 8AM to 8PM.</p>
+                </div>
+                <span class="text-xs font-extrabold bg-uber-lightGreen text-uber-darkGreen px-3 py-1 rounded-full border border-uber-green/30">Made Fresh to Order</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Fried Chips (Custom Price) -->
+                <div class="menu-item-card bg-white rounded-2xl border border-uber-border hover:shadow-lg transition-all duration-300 overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="h-44 bg-uber-grayBg relative overflow-hidden">
+                            <img src="images/fried-chips.jpeg" alt="Fried Chips" class="w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 bg-black text-white text-[11px] font-black px-2.5 py-1 rounded-md">From R20.00</span>
+                        </div>
+                        <div class="p-5 space-y-3">
+                            <div>
+                                <h3 class="font-extrabold text-lg text-black">Fried Chips</h3>
+                                <p class="text-xs text-uber-textMuted mt-1">Golden, crispy and made for sauce. Enter your portion size (Min R20).</p>
+                            </div>
+                            <div class="pt-2 border-t border-uber-border">
+                                <label class="block text-xs font-bold text-black mb-1">Custom Portion Price (Min R20):</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-black text-black">R</span>
+                                    <input type="number" id="price-fried-chips" min="20" value="20" step="1" class="w-full bg-uber-grayBg border border-uber-border rounded-xl pl-7 pr-3 py-2 text-xs font-bold text-black focus:outline-none focus:border-black">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button onclick="addCustomToCart('Fried Chips', 'price-fried-chips', 'images/fried-chips.jpeg')" class="w-full py-3 rounded-xl bg-uber-green hover:bg-uber-darkGreen text-white font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-md">
+                            <i class="fa-solid fa-plus"></i> Add Fried Chips
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Spiral Chips -->
+                <div class="menu-item-card bg-white rounded-2xl border border-uber-border hover:shadow-lg transition-all duration-300 overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="h-44 bg-uber-grayBg relative overflow-hidden">
+                            <img src="images/spiral-chips.jpeg" alt="Spiral Chips" class="w-full h-full object-cover">
+                            <span class="absolute top-3 right-3 bg-black text-white text-xs font-black px-2.5 py-1 rounded-md">R15.00</span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-extrabold text-lg text-black">Spiral Chips</h3>
+                            <p class="text-xs text-uber-textMuted mt-1">Crispy spiral cut goodness with serious crunch.</p>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button onclick="addSimpleItemToCart('food_spiral', 'Spiral Chips', 15, 'images/spiral-chips.jpeg')" class="w-full py-3 rounded-xl bg-uber-grayBg hover:bg-black hover:text-white border border-uber-border text-black font-extrabold text-xs transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus text-uber-green"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mince and Mushrooms (From R30) -->
+                <div class="menu-item-card bg-white rounded-2xl border border-uber-border hover:shadow-lg transition-all duration-300 overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="h-44 bg-uber-grayBg relative overflow-hidden flex items-center justify-center bg-gradient-to-br from-neutral-800 to-neutral-900">
+                            <img src="images/mince-mushrooms.jpeg" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="Mince and Mushrooms" class="w-full h-full object-cover">
+                            <div class="hidden flex-col items-center justify-center text-white/80 p-4 text-center">
+                                <i class="fa-solid fa-bowl-food text-3xl text-uber-green mb-2"></i>
+                                <span class="text-xs font-bold">Mince & Mushrooms</span>
+                            </div>
+                            <span class="absolute top-3 left-3 bg-black text-white text-[11px] font-black px-2.5 py-1 rounded-md">From R30.00</span>
+                        </div>
+                        <div class="p-5 space-y-3">
+                            <div>
+                                <h3 class="font-extrabold text-lg text-black">Mince and Mushrooms</h3>
+                                <p class="text-xs text-uber-textMuted mt-1">Rich, savoury seasoned mince cooked with tender mushrooms.</p>
+                            </div>
+                            <div class="pt-2 border-t border-uber-border">
+                                <label class="block text-xs font-bold text-black mb-1">Select Portion Size:</label>
+                                <select id="price-mince-mushrooms" class="w-full bg-uber-grayBg border border-uber-border rounded-xl px-3 py-2 text-xs font-semibold text-black focus:outline-none focus:border-black">
+                                    <option value="30">Standard Portion - R30.00</option>
+                                    <option value="45">Medium Portion - R45.00</option>
+                                    <option value="60">Large Portion - R60.00</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button onclick="addPortionItemToCart('Mince and Mushrooms', 'price-mince-mushrooms', 'images/mince-mushrooms.jpeg')" class="w-full py-3 rounded-xl bg-uber-green hover:bg-uber-darkGreen text-white font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-md">
+                            <i class="fa-solid fa-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hotdog (R30) -->
+                <div class="menu-item-card bg-white rounded-2xl border border-uber-border hover:shadow-lg transition-all duration-300 overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="h-44 bg-uber-grayBg relative overflow-hidden flex items-center justify-center bg-gradient-to-br from-neutral-800 to-neutral-900">
+                            <img src="images/hotdog.jpeg" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="Hotdog" class="w-full h-full object-cover">
+                            <div class="hidden flex-col items-center justify-center text-white/80 p-4 text-center">
+                                <i class="fa-solid fa-hotdog text-3xl text-uber-green mb-2"></i>
+                                <span class="text-xs font-bold">Kasi Hotdog</span>
+                            </div>
+                            <span class="absolute top-3 right-3 bg-black text-white text-xs font-black px-2.5 py-1 rounded-md">R30.00</span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-extrabold text-lg text-black">Hotdog</h3>
+                            <p class="text-xs text-uber-textMuted mt-1">Fresh roll loaded with juicy sausage and classic kasi toppings.</p>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button onclick="addSimpleItemToCart('food_hotdog', 'Hotdog', 30, 'images/hotdog.jpeg')" class="w-full py-3 rounded-xl bg-uber-grayBg hover:bg-black hover:text-white border border-uber-border text-black font-extrabold text-xs transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus text-uber-green"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Liver and Mushrooms (From R30) -->
+                <div class="menu-item-card bg-white rounded-2xl border border-uber-border hover:shadow-lg transition-all duration-300 overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="h-44 bg-uber-grayBg relative overflow-hidden flex items-center justify-center bg-gradient-to-br from-neutral-800 to-neutral-900">
+                            <img src="images/liver-mushrooms.jpeg" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="Liver and Mushrooms" class="w-full h-full object-cover">
+                            <div class="hidden flex-col items-center justify-center text-white/80 p-4 text-center">
+                                <i class="fa-solid fa-fire-burner text-3xl text-uber-green mb-2"></i>
+                                <span class="text-xs font-bold">Liver & Mushrooms</span>
+                            </div>
+                            <span class="absolute top-3 left-3 bg-black text-white text-[11px] font-black px-2.5 py-1 rounded-md">From R30.00</span>
+                        </div>
+                        <div class="p-5 space-y-3">
+                            <div>
+                                <h3 class="font-extrabold text-lg text-black">Liver and Mushrooms</h3>
+                                <p class="text-xs text-uber-textMuted mt-1">Tender pan-seared liver simmered in a rich mushroom gravy.</p>
+                            </div>
+                            <div class="pt-2 border-t border-uber-border">
+                                <label class="block text-xs font-bold text-black mb-1">Select Portion Size:</label>
+                                <select id="price-liver-mushrooms" class="w-full bg-uber-grayBg border border-uber-border rounded-xl px-3 py-2 text-xs font-semibold text-black focus:outline-none focus:border-black">
+                                    <option value="30">Standard Portion - R30.00</option>
+                                    <option value="45">Medium Portion - R45.00</option>
+                                    <option value="60">Large Portion - R60.00</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button onclick="addPortionItemToCart('Liver and Mushrooms', 'price-liver-mushrooms', 'images/liver-mushrooms.jpeg')" class="w-full py-3 rounded-xl bg-uber-green hover:bg-uber-darkGreen text-white font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-md">
+                            <i class="fa-solid fa-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pork Stew (R30) -->
+                <div class="menu-item-card bg-white rounded-2xl border border-uber-border hover:shadow-lg transition-all duration-300 overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="h-44 bg-uber-grayBg relative overflow-hidden flex items-center justify-center bg-gradient-to-br from-neutral-800 to-neutral-900">
+                            <img src="images/pork-stew.jpeg" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="Pork Stew" class="w-full h-full object-cover">
+                            <div class="hidden flex-col items-center justify-center text-white/80 p-4 text-center">
+                                <i class="fa-solid fa-utensils text-3xl text-uber-green mb-2"></i>
+                                <span class="text-xs font-bold">Pork Stew</span>
+                            </div>
+                            <span class="absolute top-3 right-3 bg-black text-white text-xs font-black px-2.5 py-1 rounded-md">R30.00</span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-extrabold text-lg text-black">Pork Stew</h3>
+                            <p class="text-xs text-uber-textMuted mt-1">Slow-cooked hearty pork stew packed with rich kasi spices.</p>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button onclick="addSimpleItemToCart('food_pork_stew', 'Pork Stew', 30, 'images/pork-stew.jpeg')" class="w-full py-3 rounded-xl bg-uber-grayBg hover:bg-black hover:text-white border border-uber-border text-black font-extrabold text-xs transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus text-uber-green"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pork Kebab (R15) -->
+                <div class="menu-item-card bg-white rounded-2xl border border-uber-border hover:shadow-lg transition-all duration-300 overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="h-44 bg-uber-grayBg relative overflow-hidden flex items-center justify-center bg-gradient-to-br from-neutral-800 to-neutral-900">
+                            <img src="images/pork-kebab.jpeg" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="Pork Kebab" class="w-full h-full object-cover">
+                            <div class="hidden flex-col items-center justify-center text-white/80 p-4 text-center">
+                                <i class="fa-solid fa-drumstick-bite text-3xl text-uber-green mb-2"></i>
+                                <span class="text-xs font-bold">Pork Kebab</span>
+                            </div>
+                            <span class="absolute top-3 right-3 bg-black text-white text-xs font-black px-2.5 py-1 rounded-md">R15.00</span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-extrabold text-lg text-black">Pork Kebab</h3>
+                            <p class="text-xs text-uber-textMuted mt-1">Flame-grilled skewered pork bites basted in house marinade.</p>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button onclick="addSimpleItemToCart('food_pork_kebab', 'Pork Kebab', 15, 'images/pork-kebab.jpeg')" class="w-full py-3 rounded-xl bg-uber-grayBg hover:bg-black hover:text-white border border-uber-border text-black font-extrabold text-xs transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus text-uber-green"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Meaty Bones (Out of Stock) -->
+                <div class="menu-item-card bg-white rounded-2xl border border-uber-border opacity-60 overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="h-44 bg-uber-grayBg relative overflow-hidden">
+                            <span class="absolute top-3 left-3 bg-red-600 text-white text-[10px] font-black uppercase px-2.5 py-1 rounded-md">Unavailable</span>
+                            <img src="images/meaty bones.jpeg" alt="Meaty Bones" class="w-full h-full object-cover grayscale">
+                        </div>
+                        <div class="p-5">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-extrabold text-lg text-black">Meaty Bones</h3>
+                                <span class="text-xs font-bold text-uber-textMuted">R20+</span>
+                            </div>
+                            <p class="text-xs text-uber-textMuted mt-1">Tender, saucy comfort food with that unmistakable kasi kick.</p>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button disabled class="w-full py-3 rounded-xl bg-uber-grayBg border border-uber-border text-uber-textMuted font-extrabold text-xs cursor-not-allowed">
+                            Out of Stock
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dombolo (Out of Stock) -->
+                <div class="menu-item-card bg-white rounded-2xl border border-uber-border opacity-60 overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="h-44 bg-uber-grayBg relative overflow-hidden">
+                            <span class="absolute top-3 left-3 bg-red-600 text-white text-[10px] font-black uppercase px-2.5 py-1 rounded-md">Unavailable</span>
+                            <img src="images/dombolo.jpeg" alt="Dombolo" class="w-full h-full object-cover grayscale">
+                        </div>
+                        <div class="p-5">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-extrabold text-lg text-black">Dombolo</h3>
+                                <span class="text-xs font-bold text-uber-textMuted">R20+</span>
+                            </div>
+                            <p class="text-xs text-uber-textMuted mt-1">Soft, filling and built for soaking up every bit of flavour.</p>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button disabled class="w-full py-3 rounded-xl bg-uber-grayBg border border-uber-border text-uber-textMuted font-extrabold text-xs cursor-not-allowed">
+                            Out of Stock
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CATEGORY 2: BEVERAGES & REFRESHMENTS -->
+        <section id="cat-beverages" class="scroll-mt-36">
+            <div class="border-b border-uber-border pb-3 mb-6">
+                <h2 class="text-2xl font-black text-black">🍻 Beverages & Refreshments</h2>
+                <p class="text-xs text-uber-textMuted mt-0.5">Creamy milkshakes, chilled beers, ciders, and coolers.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="beverages-container"></div>
+        </section>
+
+        <!-- CATEGORY 3: SHOTS & SPIRITS -->
+        <section id="cat-shots" class="scroll-mt-36">
+            <div class="border-b border-uber-border pb-3 mb-6">
+                <h2 class="text-2xl font-black text-black">🥃 Shots & Spirits</h2>
+                <p class="text-xs text-uber-textMuted mt-0.5">Bottles sourced on your behalf.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="shots-container"></div>
+        </section>
+
+        <!-- ALCOHOL DISTRIBUTION DISCLAIMER -->
+        <section class="bg-amber-50 border border-amber-200 rounded-2xl p-5 flex items-start gap-3.5 text-xs text-amber-950">
+            <i class="fa-solid fa-circle-info text-amber-600 text-lg mt-0.5 shrink-0"></i>
+            <div>
+                <p class="font-extrabold text-amber-900 uppercase tracking-wide text-[11px]">Important Beverage Notice</p>
+                <p class="mt-1 leading-relaxed font-medium">
+                    Disclaimer: We do not stock alcohol — we only distribute, meaning we buy on behalf of the customer.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-black text-white py-10 border-t border-uber-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-xs text-gray-400">
+                <div class="space-y-1">
+                    <div class="flex items-center gap-2">
+                        <span class="text-lg font-black text-white tracking-tight">KASI <span class="text-uber-green">Delica</span></span>
+                        <span>• Big Flavour</span>
+                    </div>
+                    <p>2854 Siviwe, Main road, Komga 4950 | Open 8AM–8PM</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-4">
+                    <a href="https://wa.me/27742814132?text=Hi%20KASI%20Delica%2C%20I%27d%20like%20to%20place%20an%20order." target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-uber-green text-black font-extrabold hover:bg-uber-darkGreen hover:text-white transition-all flex items-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp"></i> WhatsApp: 074 281 4132
+                    </a>
+                    <a href="tel:+27647925594" class="text-white hover:text-uber-green font-bold">
+                        Somi: 064 792 5594
+                    </a>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-gray-400">
+                <p class="text-amber-300/90 font-medium">
+                    * Disclaimer: We do not stock alcohol — we only distribute, as in we buy on behalf of the customer.
+                </p>
+                <p>&copy; <span id="footer-year"></span> KASI Delica. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MOBILE FLOATING CHECKOUT BAR -->
+    <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-uber-border p-3 shadow-xl">
+        <button onclick="toggleCartModal(true)" class="w-full py-3.5 rounded-xl bg-black text-white font-extrabold text-xs flex items-center justify-between px-5 shadow-lg">
+            <div class="flex items-center gap-2">
+                <span id="mob-cart-badge" class="bg-uber-green text-black text-[11px] font-black rounded-full h-5 px-2 flex items-center justify-center">0</span>
+                <span>View Order & Review</span>
+            </div>
+            <span id="mob-cart-total" class="text-uber-green font-black text-sm">R0.00</span>
+        </button>
+    </div>
+
+    <!-- CHECKOUT MODAL -->
+    <div id="cart-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex justify-end transition-opacity duration-300 opacity-0 pointer-events-none">
+        <div class="w-full max-w-lg bg-white h-full flex flex-col shadow-2xl border-l border-uber-border overflow-hidden">
+            <div class="p-5 border-b border-uber-border flex items-center justify-between bg-white">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-uber-lightGreen text-uber-darkGreen flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-receipt"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-black text-black text-base">Order Review & Checkout</h3>
+                        <p class="text-xs text-uber-textMuted">KASI Delica WhatsApp Order Slip</p>
+                    </div>
+                </div>
+                <button onclick="toggleCartModal(false)" class="w-8 h-8 rounded-full bg-uber-grayBg text-black hover:bg-black hover:text-white flex items-center justify-center transition-all">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+
+            <div class="flex-grow overflow-y-auto p-5 space-y-6">
+                <!-- 1. ITEMS -->
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="text-xs font-black uppercase tracking-wider text-uber-textMuted">1. Itemized Order Details</h4>
+                        <span id="cart-review-count" class="text-xs font-extrabold text-black">0 items</span>
+                    </div>
+                    <div id="cart-items-list" class="space-y-3"></div>
+                </div>
+
+                <!-- 2. FULFILLMENT -->
+                <div class="pt-4 border-t border-uber-border space-y-3">
+                    <h4 class="text-xs font-black uppercase tracking-wider text-uber-textMuted">2. Fulfillment & Delivery Details</h4>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="modal-opt-pickup" onclick="setModalOrderType('Collection')" class="py-2.5 px-3 rounded-xl border border-uber-border bg-uber-grayBg text-black text-xs font-bold transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-person-walking"></i> Collection (Free)
+                        </button>
+                        <button type="button" id="modal-opt-delivery" onclick="setModalOrderType('Delivery')" class="py-2.5 px-3 rounded-xl border border-black bg-black text-white text-xs font-bold transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-truck"></i> Delivery
+                        </button>
+                    </div>
+
+                    <div id="delivery-fields-container" class="space-y-3 pt-2 bg-uber-grayBg p-4 rounded-2xl border border-uber-border">
+                        <div>
+                            <label class="block text-xs font-bold text-black mb-1">Select Komga Delivery Area *</label>
+                            <select id="delivery-area-select" onchange="updateCartTotals()" class="w-full bg-white border border-uber-border rounded-xl px-3 py-2 text-xs font-bold text-black focus:outline-none focus:border-black">
+                                <option value="Stox" data-fee="5">Stox (R5 Delivery)</option>
+                                <option value="City" data-fee="5">City (R5 Delivery)</option>
+                                <option value="Magalini" data-fee="15">Magalini (R15 Delivery)</option>
+                                <option value="Town" data-fee="20">Town (R20 Delivery)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-black mb-1">Delivery Address *</label>
+                            <input type="text" id="cust-address" placeholder="Enter your street / house details" class="w-full bg-white border border-uber-border rounded-xl px-3 py-2 text-xs font-medium text-black focus:outline-none focus:border-black">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. CONDIMENTS -->
+                <div class="pt-4 border-t border-uber-border space-y-2">
+                    <h4 class="text-xs font-black uppercase tracking-wider text-uber-textMuted">3. Condiments (Free)</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <label class="inline-flex items-center bg-uber-grayBg px-3 py-1.5 rounded-xl border border-uber-border text-black text-xs font-semibold cursor-pointer">
+                            <input type="checkbox" name="condiment" value="Tomato Sauce" class="accent-uber-green mr-2"> Tomato
+                        </label>
+                        <label class="inline-flex items-center bg-uber-grayBg px-3 py-1.5 rounded-xl border border-uber-border text-black text-xs font-semibold cursor-pointer">
+                            <input type="checkbox" name="condiment" value="Mustard" class="accent-uber-green mr-2"> Mustard
+                        </label>
+                        <label class="inline-flex items-center bg-uber-grayBg px-3 py-1.5 rounded-xl border border-uber-border text-black text-xs font-semibold cursor-pointer">
+                            <input type="checkbox" name="condiment" value="Salt" class="accent-uber-green mr-2"> Salt
+                        </label>
+                        <label class="inline-flex items-center bg-uber-grayBg px-3 py-1.5 rounded-xl border border-uber-border text-black text-xs font-semibold cursor-pointer">
+                            <input type="checkbox" name="condiment" value="Vinegar" class="accent-uber-green mr-2"> Vinegar
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 4. CONTACT & PAYMENT -->
+                <div class="pt-4 border-t border-uber-border space-y-3">
+                    <h4 class="text-xs font-black uppercase tracking-wider text-uber-textMuted">4. Contact & Payment Option</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-black mb-1">Your Name *</label>
+                            <input type="text" id="cust-name" placeholder="Your Name" class="w-full bg-uber-grayBg border border-uber-border rounded-xl px-3 py-2 text-xs font-medium text-black focus:outline-none focus:border-black">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-black mb-1">Contact Number *</label>
+                            <input type="tel" id="cust-phone" placeholder="Your Phone Number" class="w-full bg-uber-grayBg border border-uber-border rounded-xl px-3 py-2 text-xs font-medium text-black focus:outline-none focus:border-black">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                        <label class="flex items-center justify-center p-2.5 rounded-xl border border-uber-border bg-uber-grayBg cursor-pointer text-xs font-bold text-black">
+                            <input type="radio" name="pay_method" value="Cash" checked onchange="toggleCapitecNotice(false)" class="accent-uber-green mr-2"> Cash
+                        </label>
+                        <label class="flex items-center justify-center p-2.5 rounded-xl border border-uber-border bg-uber-grayBg cursor-pointer text-xs font-bold text-black">
+                            <input type="radio" name="pay_method" value="Capitec Account" onchange="toggleCapitecNotice(true)" class="accent-uber-green mr-2"> Capitec Account Only
+                        </label>
+                    </div>
+
+                    <div id="capitec-disclaimer-box" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs space-y-2">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="font-extrabold text-amber-900">Bank: Capitec Bank</p>
+                                <p class="text-[11px]">Beneficiary: <strong>Mr A Mtsewu</strong></p>
+                                <p class="text-xs font-mono font-black text-black mt-0.5">Acc: 2228605553</p>
+                            </div>
+                            <button type="button" onclick="copyAccountNumber()" class="px-3 py-1.5 rounded-lg bg-black text-white font-bold text-[11px] hover:bg-uber-green hover:text-black transition-all">
+                                Copy Acc
+                            </button>
+                        </div>
+                        <p class="text-[11px] leading-relaxed text-amber-900">
+                            ⚠️ <strong>Note:</strong> Non-Capitec users must make an <em>immediate payment</em>. Everyone must send proof of payment. Your order will only be considered when the money reflects.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="p-5 border-t border-uber-border bg-uber-grayBg space-y-3">
+                <div class="space-y-1 text-xs">
+                    <div class="flex justify-between text-uber-textMuted">
+                        <span>Items Subtotal</span>
+                        <span id="summary-subtotal" class="font-bold text-black">R0.00</span>
+                    </div>
+                    <div class="flex justify-between text-uber-textMuted">
+                        <span>Delivery Fee</span>
+                        <span id="summary-delivery" class="font-bold text-black">R0.00</span>
+                    </div>
+                    <div class="flex justify-between text-base font-black text-black pt-2 border-t border-uber-border">
+                        <span>Total Due</span>
+                        <span id="summary-total" class="text-uber-green">R0.00</span>
+                    </div>
+                </div>
+
+                <button onclick="submitOrderToWhatsApp()" class="w-full py-4 rounded-xl bg-uber-green hover:bg-uber-darkGreen text-white font-black text-xs uppercase tracking-wider transition-all shadow-lg flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Confirm & Send via WhatsApp
+                </button>
+                <p class="text-center text-[11px] text-uber-textMuted font-semibold">
+                    Your order will be ready in 15min to 60min.
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- KASI DELICA CONTACT MODAL -->
+    <div id="contact-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 transition-opacity duration-300 opacity-0 pointer-events-none">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-5 shadow-2xl relative">
+            <button onclick="toggleContactModal(false)" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-uber-grayBg text-black flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-uber-lightGreen text-uber-darkGreen flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-phone"></i>
+                </div>
+                <div>
+                    <h3 class="font-black text-lg text-black">KASI Delica Contacts</h3>
+                    <p class="text-xs text-uber-textMuted">2854 Siviwe, Main road, Komga 4950</p>
+                </div>
+            </div>
+
+            <div class="space-y-3 text-xs border-t border-b border-uber-border py-4">
+                <div class="flex items-center justify-between p-3 rounded-xl bg-uber-grayBg">
+                    <div>
+                        <p class="font-extrabold text-black">KASI Delica Orders</p>
+                        <p class="text-uber-textMuted text-[11px]">WhatsApp & Calls (8AM–8PM)</p>
+                    </div>
+                    <a href="tel:+27742814132" class="px-3 py-1.5 bg-uber-green text-black font-bold rounded-lg text-[11px]">074 281 4132</a>
+                </div>
+                <div class="flex items-center justify-between p-3 rounded-xl bg-uber-grayBg">
+                    <div>
+                        <p class="font-extrabold text-black">Somi</p>
+                        <p class="text-uber-textMuted text-[11px]">Alternative Contact Line</p>
+                    </div>
+                    <a href="tel:+27647925594" class="px-3 py-1.5 bg-black text-white font-bold rounded-lg text-[11px]">064 792 5594</a>
+                </div>
+            </div>
+
+            <a href="https://maps.app.goo.gl/LsdHdhaqZn2a3uv19" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl bg-black text-white font-bold text-xs flex items-center justify-center gap-2 text-center">
+                <i class="fa-solid fa-map-pin text-uber-green"></i> Open Address on Google Maps
+            </a>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const WHATSAPP_NUMBER = "27742814132";
+
+        const menuData = {
+            beverages: [
+                { id: 'bev_milkshake', name: 'Milkshake', price: 20, desc: 'Cold, creamy and the perfect sidekick to your order.', image: 'images/milkshake.jpeg', icon: 'fa-blender' },
+                { id: 'bev_breezer', name: 'Breezer', price: 150, desc: 'Chilled Bacardi Breezer pack.', image: 'images/breezer.jpeg', icon: 'fa-wine-bottle' },
+                { id: 'bev_corona', name: 'Corona', price: 130, desc: 'Crisp, refreshing Corona Extra pack.', image: 'images/corona.jpeg', icon: 'fa-beer-mug-empty' },
+                { id: 'bev_chillas', name: 'Chillas Punch', price: 150, desc: 'Fruity, chilled Chillas Punch pack.', image: 'images/chillas-punch.jpeg', icon: 'fa-martini-glass-citrus' },
+                { id: 'bev_black_label', name: 'Black Label', price: 25, desc: 'Ice-cold Carling Black Label.', image: 'images/black-label.jpeg', icon: 'fa-beer-mug-empty' },
+                { id: 'bev_heineken', name: 'Heineken', price: 25, desc: 'Ice-cold Heineken lager.', image: 'images/heineken.jpeg', icon: 'fa-beer-mug-empty' },
+                { id: 'bev_black_crown', name: 'Black Crown', price: 150, desc: 'Refreshing Black Crown gin & tonic pack.', image: 'images/black-crown.jpeg', icon: 'fa-champagne-glasses' }
+            ],
+            shots: [
+                { id: 'shot_commando', name: 'Commando', price: 210, desc: 'Commando Brandy bottle.', image: 'images/commando.jpeg', icon: 'fa-whiskey-glass' },
+                { id: 'shot_stretton', name: 'Stretton', price: 180, desc: "Stretton's London Dry Gin bottle.", image: 'images/stretton.jpeg', icon: 'fa-whiskey-glass' },
+                { id: 'shot_gordons', name: 'Gordons', price: 200, desc: "Gordon's London Dry Gin bottle.", image: 'images/gordons.jpeg', icon: 'fa-whiskey-glass' }
+            ]
+        };
+
+        let cart = [];
+        let currentFulfillment = 'Delivery';
+
+        window.onload = function() {
+            renderDrinkCategories();
+            updateCartUI();
+            document.getElementById('footer-year').innerText = new Date().getFullYear();
+        };
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function setHeaderOrderType(type) {
+            currentFulfillment = type;
+            const btnDel = document.getElementById('header-btn-delivery');
+            const btnPic = document.getElementById('header-btn-pickup');
+
+            if (type === 'Delivery') {
+                btnDel.className = "px-4 py-1.5 rounded-full text-xs font-extrabold transition-all duration-200 bg-black text-white shadow-sm flex items-center gap-1.5";
+                btnPic.className = "px-4 py-1.5 rounded-full text-xs font-extrabold transition-all duration-200 text-uber-textMuted hover:text-black flex items-center gap-1.5";
+            } else {
+                btnPic.className = "px-4 py-1.5 rounded-full text-xs font-extrabold transition-all duration-200 bg-black text-white shadow-sm flex items-center gap-1.5";
+                btnDel.className = "px-4 py-1.5 rounded-full text-xs font-extrabold transition-all duration-200 text-uber-textMuted hover:text-black flex items-center gap-1.5";
+            }
+            setModalOrderType(type);
+        }
+
+        function setModalOrderType(type) {
+            currentFulfillment = type;
+            const btnPickup = document.getElementById('modal-opt-pickup');
+            const btnDelivery = document.getElementById('modal-opt-delivery');
+            const delFields = document.getElementById('delivery-fields-container');
+
+            if (type === 'Collection') {
+                btnPickup.className = "py-2.5 px-3 rounded-xl border border-black bg-black text-white text-xs font-bold transition-all flex items-center justify-center gap-2";
+                btnDelivery.className = "py-2.5 px-3 rounded-xl border border-uber-border bg-uber-grayBg text-black text-xs font-bold transition-all flex items-center justify-center gap-2";
+                delFields.classList.add('hidden');
+            } else {
+                btnDelivery.className = "py-2.5 px-3 rounded-xl border border-black bg-black text-white text-xs font-bold transition-all flex items-center justify-center gap-2";
+                btnPickup.className = "py-2.5 px-3 rounded-xl border border-uber-border bg-uber-grayBg text-black text-xs font-bold transition-all flex items-center justify-center gap-2";
+                delFields.classList.remove('hidden');
+            }
+            updateCartTotals();
+        }
+
+        function renderDrinkCategories() {
+            renderGrid('beverages-container', menuData.beverages);
+            renderGrid('shots-container', menuData.shots);
+        }
+
+        function renderGrid(containerId, items) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.innerHTML = items.map(item => `
+                <div class="menu-item-card bg-white rounded-2xl border border-uber-border hover:shadow-md transition-all duration-200 overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="h-40 bg-uber-grayBg relative overflow-hidden flex items-center justify-center bg-gradient-to-br from-neutral-800 to-neutral-900">
+                            <img src="${item.image}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="${item.name}" class="w-full h-full object-cover">
+                            <div class="hidden flex-col items-center justify-center text-white/80 p-4 text-center">
+                                <i class="fa-solid ${item.icon} text-3xl text-uber-green mb-2"></i>
+                                <span class="text-xs font-bold">${item.name}</span>
+                            </div>
+                            <span class="absolute top-3 right-3 bg-black text-white font-black text-xs px-2.5 py-1 rounded-md">R${item.price.toFixed(2)}</span>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="font-extrabold text-black text-base">${item.name}</h4>
+                            <p class="text-xs text-uber-textMuted mt-1">${item.desc}</p>
+                        </div>
+                    </div>
+                    <div class="p-4 pt-0">
+                        <button onclick="addSimpleItemToCart('${item.id}', '${escapeQuotes(item.name)}', ${item.price}, '${item.image}')" class="w-full py-2.5 rounded-xl bg-uber-grayBg hover:bg-black hover:text-white border border-uber-border text-black font-extrabold text-xs transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus text-uber-green"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function escapeQuotes(str) {
+            return str.replace(/'/g, "\\'");
+        }
+
+        function addSimpleItemToCart(id, name, price, image) {
+            const existingIndex = cart.findIndex(item => item.id === id);
+            if (existingIndex > -1) {
+                cart[existingIndex].qty += 1;
+            } else {
+                cart.push({ id: id, name: name, price: price, qty: 1, image: image });
+            }
+            updateCartUI();
+            toggleCartModal(true);
+        }
+
+        function addCustomToCart(name, inputId, image) {
+            const priceInput = document.getElementById(inputId);
+            const price = parseFloat(priceInput.value);
+
+            if (isNaN(price) || price < 20) {
+                alert(`The minimum price for ${name} is R20.`);
+                return;
+            }
+
+            const itemKey = `custom_${name}_${price}`;
+            const existingIndex = cart.findIndex(item => item.id === itemKey);
+            if (existingIndex > -1) {
+                cart[existingIndex].qty += 1;
+            } else {
+                cart.push({
+                    id: itemKey,
+                    name: name,
+                    details: `Custom Portion (R${price.toFixed(2)})`,
+                    price: price,
+                    qty: 1,
+                    image: image
+                });
+            }
+            updateCartUI();
+            toggleCartModal(true);
+        }
+
+        function addPortionItemToCart(name, selectId, image) {
+            const selectEl = document.getElementById(selectId);
+            const price = parseFloat(selectEl.value);
+            const portionLabel = selectEl.options[selectEl.selectedIndex].text.split(' - ')[0];
+
+            const itemKey = `portion_${name}_${price}`;
+            const existingIndex = cart.findIndex(item => item.id === itemKey);
+            if (existingIndex > -1) {
+                cart[existingIndex].qty += 1;
+            } else {
+                cart.push({
+                    id: itemKey,
+                    name: name,
+                    details: `${portionLabel} (R${price.toFixed(2)})`,
+                    price: price,
+                    qty: 1,
+                    image: image
+                });
+            }
+            updateCartUI();
+            toggleCartModal(true);
+        }
+
+        function changeQty(id, delta) {
+            const index = cart.findIndex(item => item.id === id);
+            if (index > -1) {
+                cart[index].qty += delta;
+                if (cart[index].qty <= 0) {
+                    cart.splice(index, 1);
+                }
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+            document.getElementById('cart-badge-count').innerText = totalQty;
+            document.getElementById('mob-cart-badge').innerText = totalQty;
+            document.getElementById('cart-review-count').innerText = `${totalQty} item${totalQty === 1 ? '' : 's'}`;
+
+            const container = document.getElementById('cart-items-list');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 text-uber-textMuted text-xs">
+                        <i class="fa-solid fa-basket-shopping text-3xl mb-2 text-gray-300 block"></i>
+                        Your KASI Delica order is empty. Add food or drinks from the menu!
+                    </div>
+                `;
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="bg-uber-grayBg p-3.5 rounded-2xl border border-uber-border flex items-center justify-between gap-3 text-xs">
+                        <div class="flex items-center gap-3">
+                            <div>
+                                <p class="font-extrabold text-black text-xs">${item.name}</p>
+                                ${item.details ? `<p class="text-[10px] text-uber-textMuted mt-0.5">${item.details}</p>` : ''}
+                                <p class="text-uber-darkGreen font-extrabold mt-1">R${(item.price * item.qty).toFixed(2)}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2 bg-white px-2 py-1 rounded-xl border border-uber-border shrink-0">
+                            <button onclick="changeQty('${item.id}', -1)" class="w-6 h-6 flex items-center justify-center text-black font-bold text-sm hover:bg-uber-grayBg rounded-md">-</button>
+                            <span class="font-extrabold text-black px-1.5 text-xs">${item.qty}</span>
+                            <button onclick="changeQty('${item.id}', 1)" class="w-6 h-6 flex items-center justify-center text-black font-bold text-sm hover:bg-uber-grayBg rounded-md">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            updateCartTotals();
+        }
+
+        function updateCartTotals() {
+            const itemsSubtotal = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+            let deliveryFee = 0;
+
+            if (currentFulfillment === 'Delivery') {
+                const areaSelect = document.getElementById('delivery-area-select');
+                const selectedOpt = areaSelect.options[areaSelect.selectedIndex];
+                deliveryFee = parseFloat(selectedOpt.getAttribute('data-fee') || 0);
+            }
+
+            const grandTotal = itemsSubtotal + deliveryFee;
+            document.getElementById('summary-subtotal').innerText = `R${itemsSubtotal.toFixed(2)}`;
+            document.getElementById('summary-delivery').innerText = `R${deliveryFee.toFixed(2)}`;
+            document.getElementById('summary-total').innerText = `R${grandTotal.toFixed(2)}`;
+            document.getElementById('mob-cart-total').innerText = `R${grandTotal.toFixed(2)}`;
+        }
+
+        function toggleCapitecNotice(show) {
+            const box = document.getElementById('capitec-disclaimer-box');
+            if (show) box.classList.remove('hidden');
+            else box.classList.add('hidden');
+        }
+
+        function copyAccountNumber() {
+            navigator.clipboard.writeText("2228605553").then(() => {
+                alert("Account number 2228605553 copied to clipboard!");
+            }).catch(() => {
+                alert("Account number: 2228605553");
+            });
+        }
+
+        function toggleCartModal(open) {
+            const modal = document.getElementById('cart-modal');
+            if (open) modal.classList.remove('pointer-events-none', 'opacity-0');
+            else modal.classList.add('pointer-events-none', 'opacity-0');
+        }
+
+        function toggleContactModal(open) {
+            const modal = document.getElementById('contact-modal');
+            if (open) modal.classList.remove('pointer-events-none', 'opacity-0');
+            else modal.classList.add('pointer-events-none', 'opacity-0');
+        }
+
+        function handleMenuSearch() {
+            const query = document.getElementById('menu-search-input').value.toLowerCase();
+            const allCards = document.querySelectorAll('.menu-item-card');
+            allCards.forEach(card => {
+                card.style.display = card.innerText.toLowerCase().includes(query) ? "flex" : "none";
+            });
+        }
+
+        function submitOrderToWhatsApp() {
+            if (cart.length === 0) {
+                alert("Your cart is empty! Add items before placing an order.");
+                return;
+            }
+
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const payMethod = document.querySelector('input[name="pay_method"]:checked').value;
+
+            if (!name || !phone) {
+                alert("Please enter your name and contact number before continuing.");
+                return;
+            }
+
+            let deliveryArea = '', address = '', deliveryFee = 0;
+            if (currentFulfillment === 'Delivery') {
+                const areaSelect = document.getElementById('delivery-area-select');
+                deliveryArea = areaSelect.options[areaSelect.selectedIndex].value;
+                deliveryFee = parseFloat(areaSelect.options[areaSelect.selectedIndex].getAttribute('data-fee') || 0);
+                address = document.getElementById('cust-address').value.trim();
+
+                if (!address) {
+                    alert("Please enter your delivery address.");
+                    return;
+                }
+            }
+
+            const selectedCondiments = Array.from(document.querySelectorAll('input[name="condiment"]:checked')).map(cb => cb.value);
+            const condimentsText = selectedCondiments.length > 0 ? selectedCondiments.join(", ") : "None";
+
+            const subtotal = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+            const total = subtotal + deliveryFee;
+
+            let slip = `Hi KASI Delica! 👋\n\nHi, my name is *${name}*, and I'd like to place an order for *${currentFulfillment}*:\n\n`;
+            slip += `*Name:* ${name}\n*Contact:* ${phone}\n`;
+            if (currentFulfillment === 'Delivery') {
+                slip += `*Area:* ${deliveryArea} (R${deliveryFee.toFixed(2)} Delivery)\n*Address:* ${address}\n`;
+            }
+            slip += `\n*Order Details:*\n`;
+            cart.forEach(item => {
+                slip += `• ${item.qty} × ${item.name} (R${item.price.toFixed(2)} each)\n`;
+                if (item.details) slip += `   └ _${item.details}_\n`;
+            });
+            slip += `\n*Condiments:* ${condimentsText}\n`;
+            slip += `*Payment Method:* ${payMethod}\n`;
+            if (payMethod === 'Capitec Account') {
+                slip += `(Capitec: 2228605553 - Mr A Mtsewu)\n⚠️ *Note:* Immediate payment & proof of payment required. Order considered only when money reflects.\n`;
+            }
+            slip += `\n*Subtotal:* R${subtotal.toFixed(2)}\n`;
+            if (deliveryFee > 0) slip += `*Delivery:* R${deliveryFee.toFixed(2)}\n`;
+            slip += `*Total:* R${total.toFixed(2)}\n\nPlease confirm my order. Thank you!`;
+
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(slip)}`, '_blank', 'noopener,noreferrer');
+        }
+    </script>
+</body>
+</html>
