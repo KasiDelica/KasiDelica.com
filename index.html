@@ -321,12 +321,8 @@
                 <!-- Hotdog (R30) -->
                 <div class="menu-item-card bg-white rounded-2xl border border-uber-border hover:shadow-lg transition-all duration-300 overflow-hidden flex flex-col justify-between">
                     <div>
-                        <div class="h-44 bg-uber-grayBg relative overflow-hidden flex items-center justify-center bg-gradient-to-br from-neutral-800 to-neutral-900">
-                            <img src="images/hotdog.jpeg" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="Hotdog" class="w-full h-full object-cover">
-                            <div class="hidden flex-col items-center justify-center text-white/80 p-4 text-center">
-                                <i class="fa-solid fa-hotdog text-3xl text-uber-green mb-2"></i>
-                                <span class="text-xs font-bold">Kasi Hotdog</span>
-                            </div>
+                        <div class="h-44 bg-uber-grayBg relative overflow-hidden">
+                            <img src="images/Hot dogs.jpg" alt="Hotdog" class="w-full h-full object-cover">
                             <span class="absolute top-3 right-3 bg-black text-white text-xs font-black px-2.5 py-1 rounded-md">R30.00</span>
                         </div>
                         <div class="p-5">
@@ -335,7 +331,7 @@
                         </div>
                     </div>
                     <div class="p-5 pt-0">
-                        <button onclick="addSimpleItemToCart('food_hotdog', 'Hotdog', 30, 'images/hotdog.jpeg', false)" class="w-full py-3 rounded-xl bg-uber-grayBg hover:bg-black hover:text-white border border-uber-border text-black font-extrabold text-xs transition-all flex items-center justify-center gap-2">
+                        <button onclick="addSimpleItemToCart('food_hotdog', 'Hotdog', 30, 'images/Hot dogs.jpg', false)" class="w-full py-3 rounded-xl bg-uber-grayBg hover:bg-black hover:text-white border border-uber-border text-black font-extrabold text-xs transition-all flex items-center justify-center gap-2">
                             <i class="fa-solid fa-plus text-uber-green"></i> Add to Cart
                         </button>
                     </div>
@@ -703,18 +699,18 @@
 
         const menuData = {
             beverages: [
-                { id: 'bev_milkshake', name: 'Milkshake', price: 20, desc: 'Cold, creamy and the perfect sidekick to your order.', image: 'images/milkshake.jpeg', icon: 'fa-blender', isAlcohol: false },
-                { id: 'bev_breezer', name: 'Breezer', price: 150, desc: 'Chilled Bacardi Breezer pack.', image: 'images/breezer.webp', icon: 'fa-wine-bottle', isAlcohol: true },
-                { id: 'bev_corona', name: 'Corona', price: 130, desc: 'Crisp, refreshing Corona Extra pack.', image: 'images/corona.jpeg', icon: 'fa-beer-mug-empty', isAlcohol: true },
-                { id: 'bev_chillas', name: 'Chillas Punch', price: 150, desc: 'Fruity, chilled Chillas Punch pack.', image: 'images/chillas-punch.jpeg', icon: 'fa-martini-glass-citrus', isAlcohol: true },
-                { id: 'bev_black_label', name: 'Black Label', price: 25, desc: 'Ice-cold Carling Black Label.', image: 'images/black-label.jpeg', icon: 'fa-beer-mug-empty', isAlcohol: true },
-                { id: 'bev_heineken', name: 'Heineken', price: 25, desc: 'Ice-cold Heineken lager.', image: 'images/heineken.jpeg', icon: 'fa-beer-mug-empty', isAlcohol: true },
-                { id: 'bev_black_crown', name: 'Black Crown', price: 150, desc: 'Refreshing Black Crown gin & tonic pack.', image: 'images/black-crown.jpeg', icon: 'fa-champagne-glasses', isAlcohol: true }
+                { id: 'bev_milkshake', name: 'Milkshake', price: 20, desc: 'Cold, creamy and the perfect sidekick to your order.', image: 'images/milkshake.jpeg', fit: 'object-cover', icon: 'fa-blender', isAlcohol: false },
+                { id: 'bev_breezer', name: 'Breezer', price: 150, desc: 'Chilled Watermelon Flavoured Breezer 6-pack.', image: 'images/Breezer.webp', fit: 'object-contain p-3 bg-white', icon: 'fa-wine-bottle', isAlcohol: true },
+                { id: 'bev_corona', name: 'Corona', price: 130, desc: 'Crisp, refreshing Corona Extra 6-pack.', image: 'images/Corona.jpeg', fit: 'object-contain p-3 bg-white', icon: 'fa-beer-mug-empty', isAlcohol: true },
+                { id: 'bev_chillas', name: 'Chillas Punch', price: 150, desc: 'Peach & Mango Chillers Punch 6-pack.', image: 'images/Chillers punch.jpeg', fit: 'object-contain p-3 bg-white', icon: 'fa-martini-glass-citrus', isAlcohol: true },
+                { id: 'bev_black_label', name: 'Black Label', price: 25, desc: 'Ice-cold Carling Black Label.', image: 'images/black-label.jpeg', fit: 'object-contain p-3 bg-white', icon: 'fa-beer-mug-empty', isAlcohol: true },
+                { id: 'bev_heineken', name: 'Heineken', price: 25, desc: 'Ice-cold Heineken lager.', image: 'images/heineken.jpeg', fit: 'object-contain p-3 bg-white', icon: 'fa-beer-mug-empty', isAlcohol: true },
+                { id: 'bev_black_crown', name: 'Black Crown', price: 150, desc: 'Black Crown Gin & Dry Lemon 6-pack.', image: 'images/Black crown.jpeg', fit: 'object-contain p-3 bg-white', icon: 'fa-champagne-glasses', isAlcohol: true }
             ],
             shots: [
-                { id: 'shot_commando', name: 'Commando', price: 210, desc: 'Commando Brandy bottle.', image: 'images/commando.webp', icon: 'fa-whiskey-glass', isAlcohol: true },
-                { id: 'shot_stretton', name: 'Stretton', price: 180, desc: "Stretton's London Dry Gin bottle.", image: 'images/stretton.jpeg', icon: 'fa-whiskey-glass', isAlcohol: true },
-                { id: 'shot_gordons', name: 'Gordons', price: 200, desc: "Gordon's London Dry Gin bottle.", image: 'images/gordons.webp', icon: 'fa-whiskey-glass', isAlcohol: true }
+                { id: 'shot_commando', name: 'Commando', price: 210, desc: 'Commando Cask Matured Brandy bottle.', image: 'images/Commando.webp', fit: 'object-contain p-3 bg-white', icon: 'fa-whiskey-glass', isAlcohol: true },
+                { id: 'shot_stretton', name: 'Stretton', price: 180, desc: "Stretton's Original London Dry Gin bottle.", image: 'images/Stretton.jpg', fit: 'object-contain p-3 bg-white', icon: 'fa-whiskey-glass', isAlcohol: true },
+                { id: 'shot_gordons', name: 'Gordons', price: 200, desc: "Gordon's Special London Dry Gin bottle.", image: 'images/Gordons.webp', fit: 'object-contain p-3 bg-white', icon: 'fa-whiskey-glass', isAlcohol: true }
             ]
         };
 
@@ -771,11 +767,11 @@
             container.innerHTML = items.map(item => `
                 <div class="menu-item-card bg-white rounded-2xl border border-uber-border hover:shadow-md transition-all duration-200 overflow-hidden flex flex-col justify-between">
                     <div>
-                        <div class="h-40 bg-uber-grayBg relative overflow-hidden flex items-center justify-center bg-gradient-to-br from-neutral-800 to-neutral-900">
-                            <img src="${item.image}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="${item.name}" class="w-full h-full object-cover">
-                            <div class="hidden flex-col items-center justify-center text-white/80 p-4 text-center">
+                        <div class="h-44 bg-uber-grayBg relative overflow-hidden flex items-center justify-center border-b border-uber-border">
+                            <img src="${item.image}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="${item.name}" class="w-full h-full ${item.fit}">
+                            <div class="hidden flex-col items-center justify-center text-uber-textMuted p-4 text-center">
                                 <i class="fa-solid ${item.icon} text-3xl text-uber-green mb-2"></i>
-                                <span class="text-xs font-bold">${item.name}</span>
+                                <span class="text-xs font-bold text-black">${item.name}</span>
                             </div>
                             <span class="absolute top-3 right-3 bg-black text-white font-black text-xs px-2.5 py-1 rounded-md">R${item.price.toFixed(2)}</span>
                         </div>
